@@ -24,7 +24,7 @@ public final class Logic {
         for (Cell currentCell : steps) {
             for (int i = 0; i < figures.length; i++) {
                 if (figures[i] != null && figures[i].position().equals(currentCell)) {
-                    throw new OccupiedCellException();
+                    throw new OccupiedCellException("Клетка уже занята");
                 }
             }
         } return true;

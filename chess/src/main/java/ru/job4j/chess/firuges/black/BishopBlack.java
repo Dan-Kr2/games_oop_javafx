@@ -23,25 +23,22 @@ public class BishopBlack implements Figure {
                     String.format("Could not move by diagonal from %s to %s", position, dest)
             );
         }
-        int size = Math.max(
-                Math.abs(dest.getX() - position.getX()),
-                Math.abs(dest.getY() - position.getY())
-        );
+        int size = Math.abs(dest.getX() - position.getX());
+
         Cell[] steps = new Cell[size];
         int deltaX =  dest.getX() > position.getX() ? 1 : -1;
         int deltaY = dest.getY() > position.getY() ? 1 : -1;
 
-        for (int index = 0; index < size; index++) {
-            steps[index] = Cell.findBy(position().getX()
-                    + (deltaX * (index + 1)), position.getY() + (deltaY * (index + 1)));
+        for (int step = 1; step <= size; step++) {
+            int newX = position().getX() + (deltaX * step);
+            int newY = position().getY() + (deltaY * step);
+            steps[step - 1] = Cell.findBy(newX, newY);
         }
         return steps;
     }
 
     public boolean isDiagonal(Cell source, Cell dest) {
-        int deltaX = Math.abs(dest.getX() - source.getX());
-        int deltaY = Math.abs(dest.getY() - source.getY());
-        return deltaX == deltaY;
+        return Math.abs(dest.getX() - source.getX()) == Math.abs(dest.getY() - source.getY());
     }
 
     @Override
